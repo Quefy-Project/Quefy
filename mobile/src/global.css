@@ -1,0 +1,35 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Light defaults; ThemeProvider overrides these at runtime (dark mode, Increase Contrast). */
+:root {
+  --c-label: 0 0 0;
+  --c-label-2: rgba(60, 60, 67, 0.6);
+  --c-label-3: rgba(60, 60, 67, 0.3);
+  --c-label-4: rgba(60, 60, 67, 0.18);
+  --c-bg: 255 255 255;
+  --c-bg-2: 242 242 247;
+  --c-bg-3: 255 255 255;
+  --c-grouped: 242 242 247;
+  --c-grouped-2: 255 255 255;
+  --c-grouped-3: 242 242 247;
+  --c-fill: rgba(120, 120, 128, 0.2);
+  --c-fill-2: rgba(120, 120, 128, 0.16);
+  --c-fill-3: rgba(118, 118, 128, 0.12);
+  --c-fill-4: rgba(116, 116, 128, 0.08);
+  --c-separator: rgba(60, 60, 67, 0.29);
+  --c-accent: 88 86 214;
+  --c-red: 255 59 48;
+  --c-orange: 255 149 0;
+  --c-yellow: 255 204 0;
+  --c-green: 52 199 89;
+  --c-mint: 0 199 190;
+  --c-teal: 48 176 199;
+  --c-cyan: 50 173 230;
+  --c-blue: 0 122 255;
+  --c-indigo: 88 86 214;
+  --c-purple: 175 82 222;
+  --c-pink: 255 45 85;
+  --c-gray: 142 142 147;
+}
