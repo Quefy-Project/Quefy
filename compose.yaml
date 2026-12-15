@@ -1,0 +1,59 @@
+# Quefy server: the API (which also serves the web app) and PostgreSQL.
+#   1. cp .env.example .env   and fill in the secrets
+#   2. docker compose up -d --build
+#   3. open http://localhost:5080
+name: quefy
+
+# Container logs are rotated: at most 3 files of 10 MB per container.
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+
+services:
+  db:
+    image: postgres:18-alpine
+    restart: unless-stopped
+    logging: *logging
+    environment:
+      POSTGRES_DB: quefy
+      POSTGRES_USER: quefy
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    volumes:
+      - pgdata:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U quefy -d quefy"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+    # Not published: only the API can reach the database.
+
+  api:
+    build: .
+    image: quefy-api
+    restart: unless-stopped
+    logging: *logging
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "${QUEFY_PORT:-5080}:8080"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      ConnectionStrings__Quefy: Host=db;Port=5432;Database=quefy;Username=quefy;Password=${POSTGRES_PASSWORD}
+      Auth__SigningKey: ${AUTH_SIGNING_KEY:?Set AUTH_SIGNING_KEY in .env}
+      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
+      App__PublicBaseUrl: ${PUBLIC_BASE_URL:-}
+      App__TrustedProxies__0: ${TRUSTED_PROXY:-}
+    # Hardening: read-only file system, no Linux capabilities, no privilege escalation.
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+
+volumes:
+  pgdata:

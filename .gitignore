@@ -1,0 +1,40 @@
+# Local data & secrets
+.data/
+*.env.local
+.env
+
+# .NET
+bin/
+obj/
+*.user
+.vs/
+TestResults/
+backend/src/Quefy.Api/wwwroot/
+
+# Node / Expo
+node_modules/
+.expo/
+dist/
+web-build/
+*.tsbuildinfo
+mobile/ios/
+mobile/android/
+expo-env.d.ts
+
+# Bridge build output
+bridge/dist/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# Playwright MCP artifacts
+.playwright-mcp/
+# Expo exports
+mobile/dist/
+.claude
+scripts
+docs/temp/

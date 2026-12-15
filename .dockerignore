@@ -1,0 +1,21 @@
+# Only mobile/ and backend/src/ go into the image.
+.git
+.claude
+.data
+.playwright-mcp
+.env
+.env.*
+docs
+scripts
+bridge
+backend/tests
+backend/src/Quefy.Api/wwwroot
+**/bin
+**/obj
+**/node_modules
+**/.expo
+mobile/dist
+mobile/ios
+mobile/android
+*.md
+*.pdf
