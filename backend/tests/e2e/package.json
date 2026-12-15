@@ -1,0 +1,12 @@
+{
+  "name": "quefy-e2e",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "realtime": "node realtime-test.mjs",
+    "smoke": "bash smoke.sh"
+  },
+  "dependencies": {
+    "@microsoft/signalr": "10.0.11"
+  }
+}

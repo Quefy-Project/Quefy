@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Quefy.Api/Quefy.Api.csproj" />
+    <Project Path="src/Quefy.Application/Quefy.Application.csproj" />
+    <Project Path="src/Quefy.Domain/Quefy.Domain.csproj" />
+    <Project Path="src/Quefy.Infrastructure/Quefy.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Quefy.Api.Tests/Quefy.Api.Tests.csproj" />
+    <Project Path="tests/Quefy.Domain.Tests/Quefy.Domain.Tests.csproj" />
+  </Folder>
+</Solution>
